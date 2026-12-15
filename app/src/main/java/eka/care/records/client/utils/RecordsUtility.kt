@@ -3,6 +3,7 @@ package eka.care.records.client.utils
 import android.content.Context
 import android.content.ContextWrapper
 import android.webkit.MimeTypeMap
+import eka.care.records.data.entity.models.FileType
 import eka.care.records.data.repository.MyFileRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -18,7 +19,7 @@ class RecordsUtility {
             if (url == null) return ""
 
             val directory = ContextWrapper(context).getDir("cache", Context.MODE_PRIVATE)
-            val ext = if (type?.trim()?.lowercase() == "pdf") "pdf" else "jpg"
+            val ext = FileType.extensionFor(type)
             val childPath = "${UUID.randomUUID()}.$ext"
 
             withContext(Dispatchers.IO) {
