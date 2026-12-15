@@ -5,6 +5,7 @@ import com.google.android.gms.tasks.Task
 import eka.care.records.data.entity.models.FileType
 import eka.care.records.data.mlkit.interfaces.DocumentParser
 import eka.care.records.data.mlkit.parsers.ImageParser
+import eka.care.records.data.mlkit.parsers.MarkdownParser
 import eka.care.records.data.mlkit.parsers.PdfParser
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resumeWithException
@@ -41,6 +42,10 @@ internal object OCRTextExtractor {
 
             FileType.PDF -> {
                 PdfParser()
+            }
+
+            FileType.MARKDOWN -> {
+                MarkdownParser()
             }
         }
     }

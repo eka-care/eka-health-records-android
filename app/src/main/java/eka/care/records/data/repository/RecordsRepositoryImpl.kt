@@ -950,7 +950,7 @@ internal class RecordsRepositoryImpl(private val context: Context) : RecordsRepo
         )
         updateRecord(updatedRecord)
         response.files.forEach { file ->
-            val fileType = response.files.firstOrNull()?.fileType ?: ""
+            val fileType = file.fileType
             val filePath = RecordsUtility.downloadFile(
                 file.assetUrl,
                 context = context.applicationContext,
